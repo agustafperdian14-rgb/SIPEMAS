@@ -12,15 +12,27 @@ use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
+    public static function defaultCategories(): array
+    {
+        return [
+            ['name' => 'Infrastruktur & Jalan Desa', 'description' => 'Jalan berlubang, jembatan rusak, drainase/selokan, dan lampu penerangan jalan.'],
+            ['name' => 'Pelayanan Administrasi Desa', 'description' => 'Surat pengantar, pengurusan KTP/KK, dan pelayanan kantor balai desa.'],
+            ['name' => 'Kebersihan & Lingkungan', 'description' => 'Penumpukan sampah, kebersihan lingkungan RT/RW, dan pencemaran.'],
+            ['name' => 'Keamanan & Ketertiban', 'description' => 'Poskamling, gangguan ketertiban umum, dan keamanan lingkungan desa.'],
+            ['name' => 'Bantuan Sosial & Kesehatan', 'description' => 'Penyaluran bansos/BLT, layanan posyandu, dan fasilitas kesehatan warga.'],
+            ['name' => 'Pertanian & Irigasi', 'description' => 'Saluran irigasi persawahan, hama tanaman, dan sarana pertanian warga.'],
+        ];
+    }
+
     public function run(): void
     {
         $admin = User::updateOrCreate(
             ['email' => 'admin@sipemas.test'],
             [
-                'name' => 'Administrator Utama',
+                'name' => 'Admin Pemerintah Desa',
                 'password' => Hash::make('password123'),
                 'role' => 'admin',
-                'identity_number' => 'ADM001',
+                'identity_number' => '3201010000010001',
                 'phone' => '081200000001',
             ]
         );
@@ -28,10 +40,10 @@ class DatabaseSeeder extends Seeder
         $petugas = User::updateOrCreate(
             ['email' => 'petugas@sipemas.test'],
             [
-                'name' => 'Budi Santoso (Petugas)',
+                'name' => 'Budi Santoso (Perangkat Desa)',
                 'password' => Hash::make('password123'),
                 'role' => 'petugas',
-                'identity_number' => 'PTG001',
+                'identity_number' => '3201010000020002',
                 'phone' => '081200000002',
             ]
         );
@@ -42,7 +54,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Siti Aminah',
                 'password' => Hash::make('password123'),
                 'role' => 'pelapor',
-                'identity_number' => '211011400101',
+                'identity_number' => '3201015508900003',
                 'phone' => '081200000003',
             ]
         );
@@ -53,21 +65,13 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Ahmad Fauzi',
                 'password' => Hash::make('password123'),
                 'role' => 'pelapor',
-                'identity_number' => '211011400202',
+                'identity_number' => '3201011204880004',
                 'phone' => '081200000004',
             ]
         );
 
-        $categoriesData = [
-            ['name' => 'Fasilitas Kampus', 'description' => 'Kerusakan ruang kelas, AC, proyektor, kursi, atau sarana belajar.'],
-            ['name' => 'Layanan IT & Jaringan', 'description' => 'Kendala WiFi, portal akademik, atau laboratorium komputer.'],
-            ['name' => 'Kebersihan & Lingkungan', 'description' => 'Sampah, toilet, taman, dan kebersihan area umum.'],
-            ['name' => 'Keamanan & Ketertiban', 'description' => 'Parkir, kehilangan barang, atau keamanan lingkungan.'],
-            ['name' => 'Administrasi & Pelayanan', 'description' => 'Keluhan terkait layanan loket, surat-menyurat, atau tata usaha.'],
-        ];
-
         $categories = [];
-        foreach ($categoriesData as $item) {
+        foreach (self::defaultCategories() as $item) {
             $categories[] = Category::updateOrCreate(
                 ['slug' => Str::slug($item['name'])],
                 [
@@ -82,9 +86,9 @@ class DatabaseSeeder extends Seeder
                 'ticket_code' => 'ADU-' . now()->format('Ymd') . '-0001',
                 'user_id' => $pelapor1->id,
                 'category_id' => $categories[0]->id,
-                'title' => 'AC Ruang Kelas V.402 Tidak Dingin',
-                'description' => 'AC di ruang kelas V.402 lantai 4 sudah dua hari hanya mengeluarkan angin dan ruangan terasa panas saat jam kuliah siang.',
-                'location' => 'Gedung Viktor Lantai 4 - R.402',
+                'title' => 'Lampu Penerangan Jalan RT 02 Mati',
+                'description' => 'Dua tiang lampu penerangan jalan di pertigaan Dusun Sukamaju RT 02 RW 01 sudah mati sejak tiga malam lalu sehingga jalanan gelap.',
+                'location' => 'Dusun Sukamaju RT 02 / RW 01',
                 'status' => 'selesai',
                 'resolved_at' => now()->subHours(3),
             ]);
@@ -92,41 +96,41 @@ class DatabaseSeeder extends Seeder
             ComplaintResponse::create([
                 'complaint_id' => $c1->id,
                 'user_id' => $petugas->id,
-                'message' => 'Laporan diterima, teknisi sedang menuju lokasi untuk pengecekan freon.',
+                'message' => 'Laporan diterima, petugas teknis desa sedang menuju lokasi untuk pengecekan.',
                 'status_after' => 'diproses',
             ]);
 
             ComplaintResponse::create([
                 'complaint_id' => $c1->id,
                 'user_id' => $petugas->id,
-                'message' => 'Filter AC sudah dibersihkan dan freon telah diisi ulang. AC kembali normal.',
+                'message' => 'Bohlam dan saklar otomatis sudah diganti baru. Lampu jalan kembali menyala normal.',
                 'status_after' => 'selesai',
             ]);
 
             $c2 = Complaint::create([
                 'ticket_code' => 'ADU-' . now()->format('Ymd') . '-0002',
                 'user_id' => $pelapor1->id,
-                'category_id' => $categories[1]->id,
-                'title' => 'WiFi Area Perpustakaan Sering Putus',
-                'description' => 'Koneksi WiFi kampus di area baca lantai 2 sering disconnect setiap 5 menit sejak kemarin sore.',
-                'location' => 'Perpustakaan Pusat Lt. 2',
+                'category_id' => $categories[2]->id,
+                'title' => 'Saluran Drainase Tersumbat Sampah',
+                'description' => 'Selokan di depan balai warga RW 03 tersumbat sampah dan lumpur sehingga air meluap ke jalan saat hujan deras.',
+                'location' => 'Jl. Melati RW 03',
                 'status' => 'diproses',
             ]);
 
             ComplaintResponse::create([
                 'complaint_id' => $c2->id,
                 'user_id' => $admin->id,
-                'message' => 'Tim IT sudah kami tugaskan untuk mengecek access point di lantai 2.',
+                'message' => 'Tim kebersihan desa dan pengurus RW 03 sudah dijadwalkan untuk pembersihan besok pagi.',
                 'status_after' => 'diproses',
             ]);
 
             Complaint::create([
                 'ticket_code' => 'ADU-' . now()->format('Ymd') . '-0003',
                 'user_id' => $pelapor2->id,
-                'category_id' => $categories[2]->id,
-                'title' => 'Lampu Toilet Pria Lantai 3 Mati',
-                'description' => 'Lampu di toilet pria dekat tangga darurat lantai 3 mati total sehingga gelap saat sore hari.',
-                'location' => 'Gedung Utama Lt. 3',
+                'category_id' => $categories[0]->id,
+                'title' => 'Jalan Berlubang di Dusun Krajan',
+                'description' => 'Terdapat lubang cukup dalam di jalan utama Dusun Krajan yang membahayakan pengendara motor.',
+                'location' => 'Dusun Krajan RT 04 / RW 02',
                 'status' => 'menunggu',
             ]);
         }

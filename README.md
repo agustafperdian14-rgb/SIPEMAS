@@ -1,6 +1,6 @@
-# SIPEMAS — Aplikasi Pengaduan Masyarakat / Mahasiswa
+# SIPEMAS DESA — Aplikasi Pengaduan Masyarakat Desa
 
-**SIPEMAS (Sistem Informasi Pengaduan Masyarakat & Mahasiswa)** adalah aplikasi web berbasis Laravel untuk mengelola laporan/aduan secara terstruktur, transparan, dan terdokumentasi.
+**SIPEMAS DESA (Sistem Informasi Pengaduan Masyarakat Desa)** adalah aplikasi web berbasis Laravel untuk mengelola laporan dan aspirasi warga desa kepada pemerintah desa secara terstruktur, transparan, dan terdokumentasi.
 
 Proyek ini dibuat untuk memenuhi **Tugas Projek Akhir Pemrograman Web 2 (22TIF0433)** — Program Studi S1 Teknik Informatika, Universitas Pamulang.
 

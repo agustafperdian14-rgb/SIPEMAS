@@ -17,8 +17,8 @@
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <label for="identity_number" class="form-label">NIM / NIK</label>
-                        <input type="text" name="identity_number" id="identity_number" class="form-control" value="{{ old('identity_number') }}">
+                        <label for="identity_number" class="form-label">NIK (Nomor Induk Kependudukan)</label>
+                        <input type="text" name="identity_number" id="identity_number" class="form-control" value="{{ old('identity_number') }}" placeholder="16 digit NIK">
                     </div>
                     <div class="col-md-6">
                         <label for="phone" class="form-label">No. WhatsApp / HP</label>

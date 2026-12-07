@@ -27,12 +27,12 @@
 
                 <div class="mb-3">
                     <label for="title" class="form-label">Judul Aduan <span class="text-danger">*</span></label>
-                    <input type="text" name="title" id="title" class="form-control" value="{{ old('title') }}" placeholder="Contoh: Proyektor Ruang 301 Rusak" required maxlength="150">
+                    <input type="text" name="title" id="title" class="form-control" value="{{ old('title') }}" placeholder="Contoh: Lampu Jalan RT 02 Mati" required maxlength="150">
                 </div>
 
                 <div class="mb-3">
-                    <label for="location" class="form-label">Lokasi Kejadian</label>
-                    <input type="text" name="location" id="location" class="form-control" value="{{ old('location') }}" placeholder="Contoh: Gedung A Lantai 3" maxlength="150">
+                    <label for="location" class="form-label">Lokasi Kejadian (Dusun / RT / RW)</label>
+                    <input type="text" name="location" id="location" class="form-control" value="{{ old('location') }}" placeholder="Contoh: Dusun Sukamaju RT 02 / RW 01" maxlength="150">
                 </div>
 
                 <div class="mb-3">

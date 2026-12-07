@@ -47,6 +47,15 @@ class ComplaintController extends Controller
     public function create(): View
     {
         $categories = Category::orderBy('name')->get();
+        if ($categories->isEmpty()) {
+            foreach (\Database\Seeders\DatabaseSeeder::defaultCategories() as $item) {
+                Category::updateOrCreate(
+                    ['slug' => \Illuminate\Support\Str::slug($item['name'])],
+                    ['name' => $item['name'], 'description' => $item['description']]
+                );
+            }
+            $categories = Category::orderBy('name')->get();
+        }
 
         return view('complaints.create', compact('categories'));
     }

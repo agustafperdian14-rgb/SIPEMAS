@@ -20,7 +20,7 @@
 </head>
 <body>
     <div class="header">
-        <h2>REKAPITULASI LAPORAN PENGADUAN MASYARAKAT &amp; MAHASISWA (SIPEMAS)</h2>
+        <h2>REKAPITULASI LAPORAN PENGADUAN MASYARAKAT DESA (SIPEMAS DESA)</h2>
         <p>Dicetak pada: {{ now()->format('d/m/Y H:i') }} WIB</p>
     </div>
 

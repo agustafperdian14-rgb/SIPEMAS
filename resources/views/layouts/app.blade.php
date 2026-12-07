@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'SIPEMAS - Aplikasi Pengaduan Mahasiswa & Masyarakat')</title>
+    <title>@yield('title', 'SIPEMAS DESA - Aplikasi Pengaduan Masyarakat Desa')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -128,7 +128,7 @@
 
     <footer class="bg-white border-top py-3 mt-auto">
         <div class="container text-center text-muted small">
-            &copy; {{ date('Y') }} SIPEMAS - Sistem Informasi Pengaduan Masyarakat &amp; Mahasiswa.
+            &copy; {{ date('Y') }} SIPEMAS DESA - Sistem Informasi Pengaduan Masyarakat Desa.
         </div>
     </footer>
 

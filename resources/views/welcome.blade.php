@@ -6,11 +6,11 @@
 <div class="row align-items-center py-5 g-4">
     <div class="col-lg-7">
         <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3">
-            <i class="bi bi-shield-check me-1"></i>Layanan Pengaduan Terpadu
+            <i class="bi bi-shield-check me-1"></i>Layanan Pengaduan Masyarakat Desa
         </span>
-        <h1 class="display-5 fw-bold mb-3">Sampaikan Aduan Anda Secara Cepat, Transparan, &amp; Terpantau</h1>
+        <h1 class="display-5 fw-bold mb-3">Sampaikan Aspirasi &amp; Aduan Warga Desa Secara Cepat dan Transparan</h1>
         <p class="lead text-muted mb-4">
-            SIPEMAS memudahkan mahasiswa dan masyarakat untuk melaporkan kendala fasilitas, layanan, maupun saran perbaikan lengkap dengan bukti lampiran dan pelacakan status tiket secara real-time.
+            SIPEMAS DESA memudahkan warga desa untuk melaporkan kerusakan jalan, lampu penerangan, saluran irigasi, kebersihan lingkungan, maupun pelayanan administrasi desa lengkap dengan bukti foto dan pelacakan status tiket.
         </p>
         <div class="d-flex flex-wrap gap-2">
             @auth

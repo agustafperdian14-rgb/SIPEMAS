@@ -21,7 +21,7 @@
                     <th>Nama</th>
                     <th>Email</th>
                     <th>Role</th>
-                    <th>NIM / NIK</th>
+                    <th>NIK</th>
                     <th>Total Aduan</th>
                     <th class="text-end">Aksi</th>
                 </tr>
