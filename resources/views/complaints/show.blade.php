@@ -8,9 +8,18 @@
         <i class="bi bi-arrow-left me-1"></i>Kembali ke Daftar
     </a>
     @if(auth()->user()->isAdmin() || ($complaint->user_id === auth()->id() && $complaint->status === 'menunggu'))
-        <a href="{{ route('complaints.edit', $complaint) }}" class="btn btn-sm btn-warning">
-            <i class="bi bi-pencil me-1"></i>Edit Aduan
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('complaints.edit', $complaint) }}" class="btn btn-sm btn-warning">
+                <i class="bi bi-pencil me-1"></i>Edit Aduan
+            </a>
+            <form action="{{ route('complaints.destroy', $complaint) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus aduan ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash me-1"></i>Hapus Aduan
+                </button>
+            </form>
+        </div>
     @endif
 </div>
 

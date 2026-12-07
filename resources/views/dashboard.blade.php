@@ -79,6 +79,15 @@
                             <a href="{{ route('complaints.show', $item) }}" class="btn btn-sm btn-outline-primary">
                                 <i class="bi bi-eye"></i> Detail
                             </a>
+                            @if(auth()->user()->isAdmin() || ($item->user_id === auth()->id() && $item->status === 'menunggu'))
+                                <form action="{{ route('complaints.destroy', $item) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus aduan ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            @endif
                         </td>
                     </tr>
                 @empty
