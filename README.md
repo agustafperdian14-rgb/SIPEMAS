@@ -2,7 +2,7 @@
 
 **SIPEMAS DESA (Sistem Informasi Pengaduan Masyarakat Desa)** adalah aplikasi web berbasis Laravel untuk mengelola laporan dan aspirasi warga desa kepada pemerintah desa secara terstruktur, transparan, dan terdokumentasi.
 
-Proyek ini dibuat untuk memenuhi **Tugas Projek Akhir Pemrograman Web 2 (22TIF0433)** — Program Studi S1 Teknik Informatika, Universitas Pamulang (Pilihan Judul No. 3: *Aplikasi Pengaduan Masyarakat/Mahasiswa*).
+Proyek ini dibuat untuk memenuhi **Tugas Projek Akhir Pemrograman Web 2 ** — Program Studi S1 Teknik Informatika, Universitas Pamulang (Pilihan Judul No. 3: *Aplikasi Pengaduan Masyarakat*).
 
 ---
 
@@ -14,9 +14,9 @@ Proyek ini dibuat untuk memenuhi **Tugas Projek Akhir Pemrograman Web 2 (22TIF04
 | **NIM** | 231011403435 |
 | **Program Studi** | S1 Teknik Informatika, Universitas Pamulang |
 | **Mata Kuliah** | Pemrograman Web 2 (22TIF0433), 3 SKS |
-| **Semester / Kelas** | 7 / 07TPLP... |
+| **Semester / Kelas** | 7 / 07TPLP22 |
 | **Dosen Pengampu** | Jaka Sutresna, S.Kom., M.Kom. |
-| **Judul Proyek** | Aplikasi Pengaduan Masyarakat/Mahasiswa (SIPEMAS DESA) |
+| **Judul Proyek** | Aplikasi Pengaduan Masyarakat(SIPEMAS DESA) |
 
 ---
 
